@@ -1,0 +1,12 @@
+target/
+*.jar
+*.war
+*.class
+.idea/
+*.iml
+.vscode/
+node_modules/
+build/
+dist/
+.env.local
+*.log
