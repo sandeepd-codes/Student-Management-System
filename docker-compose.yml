@@ -1,0 +1,44 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: sms-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: sandy894@
+      MYSQL_DATABASE: sms_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - sms-network
+
+  backend:
+    build: .
+    container_name: sms-backend
+    ports:
+      - "8081:8080"
+    depends_on:
+      - mysql
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/sms_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: sandy894@
+    networks:
+      - sms-network
+
+  frontend:
+    build: ./frontend
+    container_name: sms-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - sms-network
+
+volumes:
+  mysql-data:
+
+networks:
+  sms-network:
+    driver: bridge
